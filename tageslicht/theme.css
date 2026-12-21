@@ -21,3 +21,9 @@ body::before { background: radial-gradient(60% 45% at 18% 0%, rgba(255, 196, 140
 /* Verwaltung: gewählter Menüpunkt */
 .side button[aria-current='page'] { background: rgba(217, 120, 45, 0.14); color: #8a4310; }
 .side button:hover { background: rgba(31, 26, 21, 0.06); color: var(--text); }
+
+/* Dashboard: Der Himmel im Hintergrund ist für Nacht gemacht. Hier nur ein Hauch davon, darüber helles Glas. */
+html[data-app="dashboard"] .nido-sky { opacity: 0.16; filter: saturate(0.7) brightness(1.6); }
+html[data-app="dashboard"] .nido-shell { background: radial-gradient(70% 50% at 15% 0%, rgba(255, 196, 140, 0.5), transparent 70%), radial-gradient(60% 50% at 100% 10%, rgba(170, 200, 255, 0.4), transparent 70%), linear-gradient(#f7f2ea, #ece4d6); }
+html[data-app="dashboard"] .lg, html[data-app="dashboard"] .liquid-glass, html[data-app="dashboard"] .liquid-glass-pill { background: rgba(255, 255, 255, 0.62); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(31, 26, 21, 0.06), 0 16px 36px -24px rgba(80, 50, 20, 0.4); }
+html[data-app="dashboard"] .liquid-glass-strong { background: rgba(252, 249, 244, 0.94); }

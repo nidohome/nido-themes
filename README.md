@@ -77,6 +77,19 @@ Nido prüft das beim Installieren und sagt, was nicht passt.
 
 **Bausteine**, die überall vorkommen: `.card`, `.glass`, `.btn` (dazu `.primary`, `.danger`, `.small`), `.icon-btn`, `.input`, `.toggle`, `.chip`, `.badge`, `.sheet`, `.bar`, `.slider`, `.list`, `.row`. Überschriften sind `h1` bis `h3`, die Zierschrift hat die Klasse `.serif`. Der Farbschein im Hintergrund ist `body::before`.
 
+### Dashboard
+
+Das Dashboard (auch auf Wandtablets) ist eine eigene App mit Tailwind. Es folgt denselben Variablen, dazu kommen:
+
+- `html[data-page]`: die offene Seite, zum Beispiel `home`, `rooms`, `devices`, `energy`, `doors`, `settings`.
+- Farbstufen: Zu `--accent`, `--ember`, `--mint`, `--water`, `--violet` und den Zuständen `--ok`, `--warn`, `--danger` rechnet Nido die Stufen 50 bis 950 selbst aus. Helle Stufen gehen Richtung Schrift, dunkle Richtung Hintergrund. Einzelne Stufen lassen sich setzen, etwa `--accent-200` oder `--ok-500`.
+- `--surface`: Grundton der Glasflächen. `--ink`: was im Dashboard „weiß“ ist, normalerweise `--text`.
+- `.nido-sky`: der Himmel im Hintergrund (bewegt, mit Sonne, Mond und Wetter). Für helle Themes dämpfen oder ausblenden.
+- Glasflächen: `.lg`, `.liquid-glass`, `.liquid-glass-strong`, `.liquid-glass-pill`. Kleine Überschriften: `.label-caps`.
+- Feste Namen für alle Hauptteile: `.nido-add-device-modal`, `.nido-always-on-display`, `.nido-ble-picker-overlay`, `.nido-bottom-dock`, `.nido-connect-screen`, `.nido-connectivity-page`, `.nido-control-center`, `.nido-device-tile`, `.nido-devices-page`, `.nido-dock-area`, `.nido-doors-page`, `.nido-energy-core`, `.nido-energy-page`, `.nido-home-page`, `.nido-internet-card`, `.nido-left-brightness-rail`, `.nido-light-color-control`, `.nido-main`, `.nido-moods-modal`, `.nido-moon-phase-disc`, `.nido-night-overlay`, `.nido-overview-page`, `.nido-pin-modal`, `.nido-ring-dial`, `.nido-ring-panel`, `.nido-room-editor`, `.nido-room-switcher`, `.nido-rooms-page`, `.nido-scanner-modal`, `.nido-security-page`, `.nido-server-add-modal`, `.nido-server-layer`, `.nido-server-panel`, `.nido-settings-page`, `.nido-shell`, `.nido-simple-home`, `.nido-sky`, `.nido-smooth-energy-chart`, `.nido-sun-arc-card`, `.nido-top`, `.nido-top-bar`, `.nido-view-mode-toggle`, `.nido-weather-layer`, `.nido-weather-widget`.
+
+`tageslicht` zeigt, wie ein helles Theme das Dashboard umbaut, `terminal`, wie Schrift und Formen überall mitgehen.
+
 ## Theme weitergeben
 
 ```
