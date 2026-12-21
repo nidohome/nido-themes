@@ -1,0 +1,10 @@
+{
+  "id": "terminal",
+  "name": "Terminal",
+  "version": "1.0.0",
+  "author": "Nido",
+  "description": "Grüne Schrift auf Schwarz, eckig, mit flimmernden Zeilen. Zeigt, wie weit ein Theme gehen darf.",
+  "appearance": "dark",
+  "colors": { "bg": "#020602", "text": "#7dff8a", "accent": "#7dff8a", "card": "#0b1a0c" },
+  "css": "theme.css"
+}

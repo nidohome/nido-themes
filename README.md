@@ -1,0 +1,90 @@
+# Nido Themes
+
+Themes ändern das Aussehen aller Nido-Oberflächen im Browser und in der Desktop-App: Verwaltung, Dashboard und Wand-Modus, Photos, Files, Media und die Seiten für Gäste. Jeder Ordner hier ist ein Theme, das der [Nido Server](https://github.com/nidohome/nido-server) mitbringt.
+
+| Theme | Wie es aussieht |
+| --- | --- |
+| [`tageslicht`](tageslicht/) Tageslicht | Hell, warmes Papier. Dreht das dunkle Grundaussehen ganz um. |
+| [`ozean`](ozean/) Ozean | Tiefes Blau mit Türkis. Ändert nur Farben. |
+| [`terminal`](terminal/) Terminal | Grüne Schrift auf Schwarz, eckig, flimmernde Zeilen. Zeigt, wie weit ein Theme gehen darf. |
+
+In Nido stehen die Themes in der Verwaltung unter **Aussehen**. Dort legst du fest, was für alle gilt. Jedes Gerät darf zusätzlich ein eigenes wählen. Ein Theme lässt sich dort auch direkt bauen: mit Farbwählern, freiem CSS, eigenen Bildern und Schriften und einer Vorschau auf der Seite.
+
+## Aufbau
+
+```
+mein-theme/
+  manifest.json     Name, Kennung, hell oder dunkel, Hauptfarben
+  theme.css         das eigentliche Theme
+  hintergrund.jpg   beliebig viele Bilder und Schriften
+  meine-schrift.woff2
+```
+
+`manifest.json`:
+
+```json
+{
+  "id": "mein-theme",
+  "name": "Mein Theme",
+  "version": "1.0.0",
+  "author": "Mio",
+  "description": "Kurz, was es ausmacht.",
+  "appearance": "dark",
+  "colors": { "bg": "#0b0a0d", "text": "#f6f3ee", "accent": "#ffb367", "card": "#1f1b24" },
+  "css": "theme.css",
+  "preview": "vorschau.jpg"
+}
+```
+
+- `id`: Kleinbuchstaben, Ziffern, Bindestriche. Der Ordner heißt genauso.
+- `appearance`: `dark` oder `light`. Danach richten sich Bedienelemente des Browsers wie Scrollbalken.
+- `colors`: für die Vorschau in der Verwaltung und für Apps, die kein CSS nutzen.
+- `preview`: optional, ein Bild aus dem Theme. Ohne Bild zeigt Nido die Hauptfarben.
+- Bei jeder Änderung die `version` erhöhen, sonst behalten Browser die alte Fassung.
+
+## Was erlaubt ist
+
+Alles, was CSS kann: Farben, Verläufe, Schriften, Abstände, Formen, Schatten, Animationen, eigene Hintergrundbilder, ganze Bereiche ausblenden oder umbauen. Das Theme wird als letzte CSS-Datei geladen und darf deshalb alles überschreiben.
+
+Nicht erlaubt, damit ein fremdes Theme nichts mitlesen oder nach draußen schicken kann:
+
+- JavaScript, auch versteckt (`expression()`, `javascript:`, Code in SVG-Dateien)
+- Dateien aus dem Internet: kein `@import`, keine Adressen mit `http://` oder `https://`. Bilder und Schriften gehören ins Theme oder als `data:` direkt ins CSS.
+- Andere Dateiarten als CSS, PNG, JPG, WebP, AVIF, GIF, SVG, WOFF2, WOFF, TTF, OTF
+- Mehr als 8 MB je Datei oder 25 MB insgesamt
+
+Nido prüft das beim Installieren und sagt, was nicht passt.
+
+## Woran sich ein Theme festhalten kann
+
+**Variablen**, am einfachsten:
+
+| Variable | Wofür |
+| --- | --- |
+| `--bg` | Hintergrund der Seite |
+| `--text`, `--dim`, `--faint` | Schrift, gedämpfte und ganz leise Schrift |
+| `--line` | Trennlinien und Rahmen |
+| `--card`, `--card-2` | Flächen von Karten und Knöpfen |
+| `--accent` | Akzent: Schalter, Hauptknöpfe, Links |
+| `--ember`, `--mint`, `--water`, `--violet`, `--danger` | Weitere Farben, zum Beispiel für Zustände |
+| `--r`, `--r-s` | Ecken von Karten und Eingabefeldern |
+| `--sky-a`, `--sky-b`, `--sky-c` | Farbschein im Hintergrund. Nido stellt ihn nach Tageszeit ein, ein Theme überschreibt ihn mit `!important`. |
+
+**Kennzeichen am `<html>`-Element:**
+
+- `data-app`: welche Oberfläche gerade läuft: `admin`, `dashboard`, `photos`, `files`, `media`, `control`, `tv`, `guest`. Damit gestaltest du jede App einzeln, zum Beispiel `html[data-app="photos"] .card { … }`.
+- `data-theme`: Kennung des Themes. `data-appearance`: `dark` oder `light`.
+
+**Bausteine**, die überall vorkommen: `.card`, `.glass`, `.btn` (dazu `.primary`, `.danger`, `.small`), `.icon-btn`, `.input`, `.toggle`, `.chip`, `.badge`, `.sheet`, `.bar`, `.slider`, `.list`, `.row`. Überschriften sind `h1` bis `h3`, die Zierschrift hat die Klasse `.serif`. Der Farbschein im Hintergrund ist `body::before`.
+
+## Theme weitergeben
+
+```
+node pack.mjs mein-theme
+```
+
+macht daraus `mein-theme.nido-theme`. Diese Datei spielt man in Nido unter Aussehen mit **Datei installieren** ein. Themes, die du in Nido baust, speichert der Knopf mit dem Pfeil genauso als Datei.
+
+## Mitliefern
+
+Ein neuer Ordner hier wird beim nächsten Start des Servers zum mitgelieferten Theme. Zum Entwickeln muss dieses Repo neben `nido-server` liegen.

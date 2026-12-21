@@ -1,0 +1,10 @@
+/* Ozean: das kleinste sinnvolle Theme. Nur Variablen, alles andere bleibt, wie es ist. */
+:root {
+  --bg: #06121c; --text: #e9f4f7; --dim: rgba(233, 244, 247, 0.62); --faint: rgba(233, 244, 247, 0.4);
+  --accent: #43d1c6; --mint: #7cf0c4; --water: #5cb8ff;
+  --sky-a: rgba(40, 140, 190, 0.3) !important; --sky-b: rgba(67, 209, 198, 0.16) !important; --sky-c: rgba(20, 60, 120, 0.35);
+}
+.btn.primary { background: linear-gradient(180deg, #6ee3da, #2fb8ae); color: #03201d; }
+.toggle[aria-checked='true'] { background: var(--accent); }
+.chip[aria-pressed='true'], .chip[aria-selected='true'] { background: rgba(67, 209, 198, 0.18); color: #a9f2ec; box-shadow: inset 0 0 0 1px rgba(67, 209, 198, 0.35); }
+.side button[aria-current] { background: rgba(67, 209, 198, 0.16); color: #a9f2ec; }

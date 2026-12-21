@@ -1,0 +1,23 @@
+/* Tageslicht: ein helles Nido. Zeigt, wie man das dunkle Grundaussehen vollständig umdreht. */
+:root {
+  --bg: #f4efe6; --text: #1f1a15; --dim: rgba(31, 26, 21, 0.64); --faint: rgba(31, 26, 21, 0.42);
+  --line: rgba(31, 26, 21, 0.1); --card: rgba(255, 255, 255, 0.6); --card-2: rgba(31, 26, 21, 0.07);
+  --accent: #d9782d; --ember: #e0603b; --mint: #1f9d84; --water: #2a8fc9; --violet: #7a62d6; --danger: #d64545;
+  --sky-a: rgba(255, 196, 140, 0.45); --sky-b: rgba(170, 200, 255, 0.35); --sky-c: rgba(255, 255, 255, 0.6);
+}
+body::before { background: radial-gradient(60% 45% at 18% 0%, rgba(255, 196, 140, 0.45), transparent 70%), radial-gradient(55% 50% at 95% 12%, rgba(170, 200, 255, 0.35), transparent 70%), linear-gradient(#f7f2ea, #efe8dc); }
+.card, .glass { background: rgba(255, 255, 255, 0.72); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(31, 26, 21, 0.06), 0 14px 34px -22px rgba(80, 50, 20, 0.35); }
+.glass { background: rgba(255, 252, 247, 0.82); }
+.btn:hover:not(:disabled) { background: rgba(31, 26, 21, 0.12); }
+.btn.primary { background: linear-gradient(180deg, #f0a057, #d9782d); color: #fff; } .btn.primary:hover:not(:disabled) { background: linear-gradient(180deg, #f3ab68, #df8236); }
+.btn.danger { color: #b83232; background: rgba(214, 69, 69, 0.12); }
+.input { background: #fff; } select.input option { background: #fff; }
+.toggle { background: rgba(31, 26, 21, 0.18); }
+.chip[aria-pressed='true'], .chip[aria-selected='true'] { background: rgba(217, 120, 45, 0.16); color: #9a4d12; box-shadow: inset 0 0 0 1px rgba(217, 120, 45, 0.4); }
+.badge.ok { background: rgba(31, 157, 132, 0.14); } .badge.bad { background: rgba(214, 69, 69, 0.12); color: #b83232; } .badge.warm { background: rgba(217, 120, 45, 0.15); color: #9a4d12; }
+.sheet { background: #fbf8f3; } .sheet::before { background: rgba(31, 26, 21, 0.2); }
+.bar, .slider { background: rgba(31, 26, 21, 0.1); } .spinner { border-color: rgba(31, 26, 21, 0.15); border-top-color: var(--accent); }
+::selection { background: rgba(217, 120, 45, 0.3); }
+/* Verwaltung: gewählter Menüpunkt */
+.side button[aria-current='page'] { background: rgba(217, 120, 45, 0.14); color: #8a4310; }
+.side button:hover { background: rgba(31, 26, 21, 0.06); color: var(--text); }
