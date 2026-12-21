@@ -6,6 +6,7 @@ Themes ändern das Aussehen aller Nido-Oberflächen im Browser und in der Deskto
 | --- | --- |
 | [`tageslicht`](tageslicht/) Tageslicht | Hell, warmes Papier. Dreht das dunkle Grundaussehen ganz um. |
 | [`ozean`](ozean/) Ozean | Tiefes Blau mit Türkis. Ändert nur Farben. |
+| [`morgenzeitung`](morgenzeitung/) Morgenzeitung | Das Dashboard als Tageszeitung: Navigation als Spalte links, Geräte als Liste, Wetter in der Randspalte. Ordnet alles neu an. |
 | [`terminal`](terminal/) Terminal | Grüne Schrift auf Schwarz, eckig, flimmernde Zeilen. Zeigt, wie weit ein Theme gehen darf. |
 
 In Nido stehen die Themes in der Verwaltung unter **Aussehen**. Dort legst du fest, was für alle gilt. Jedes Gerät darf zusätzlich ein eigenes wählen. Ein Theme lässt sich dort auch direkt bauen: mit Farbwählern, freiem CSS, eigenen Bildern und Schriften und einer Vorschau auf der Seite.
@@ -89,6 +90,23 @@ Das Dashboard (auch auf Wandtablets) ist eine eigene App mit Tailwind. Es folgt 
 - Feste Namen für alle Hauptteile: `.nido-add-device-modal`, `.nido-always-on-display`, `.nido-ble-picker-overlay`, `.nido-bottom-dock`, `.nido-connect-screen`, `.nido-connectivity-page`, `.nido-control-center`, `.nido-device-tile`, `.nido-devices-page`, `.nido-dock-area`, `.nido-doors-page`, `.nido-energy-core`, `.nido-energy-page`, `.nido-home-page`, `.nido-internet-card`, `.nido-left-brightness-rail`, `.nido-light-color-control`, `.nido-main`, `.nido-moods-modal`, `.nido-moon-phase-disc`, `.nido-night-overlay`, `.nido-overview-page`, `.nido-pin-modal`, `.nido-ring-dial`, `.nido-ring-panel`, `.nido-room-editor`, `.nido-room-switcher`, `.nido-rooms-page`, `.nido-scanner-modal`, `.nido-security-page`, `.nido-server-add-modal`, `.nido-server-layer`, `.nido-server-panel`, `.nido-settings-page`, `.nido-shell`, `.nido-simple-home`, `.nido-sky`, `.nido-smooth-energy-chart`, `.nido-sun-arc-card`, `.nido-top`, `.nido-top-bar`, `.nido-view-mode-toggle`, `.nido-weather-layer`, `.nido-weather-widget`.
 
 `tageslicht` zeigt, wie ein helles Theme das Dashboard umbaut, `terminal`, wie Schrift und Formen überall mitgehen.
+
+### Anordnung ändern
+
+Ein Theme darf nicht nur Farben ändern, sondern auch, wo etwas steht. Der Trick: Zwischen-Container mit `display: contents` auflösen. Danach sind die Blöcke direkte Kinder eines Grids und lassen sich mit `grid-template-areas` frei anordnen, wie in `morgenzeitung`:
+
+```css
+html[data-app="dashboard"] .nido-overview-page {
+  display: grid; grid-template-columns: 2fr 1fr;
+  grid-template-areas: "hero hero" "rooms weather" "rooms costs" "energy energy";
+}
+html[data-app="dashboard"] :is(.nido-row, .nido-side) { display: contents; }
+html[data-app="dashboard"] .nido-block-rooms { grid-area: rooms; }
+```
+
+Blöcke der Übersicht: `.nido-block-hero` (Begrüßung), `.nido-block-weather`, `.nido-block-energy`, `.nido-block-rooms` (Räume und Geräte), `.nido-block-costs`, `.nido-block-shortcuts` (Türen, Kameras), dazu `.nido-moods` (Szenen) und `.nido-tiles` (die Gerätekacheln). Die Zeilen heißen `.nido-row-top` und `.nido-row-bottom`, die rechte Spalte `.nido-side`.
+
+Das Gerüst des Dashboards: `.nido-shell` > `.nido-top` (Kopfzeile), `.nido-main` (Inhalt), `.nido-dock-area` (Navigation). Wer daraus ein Grid macht, kann zum Beispiel das Dock als Spalte an den linken Rand stellen.
 
 ## Theme weitergeben
 

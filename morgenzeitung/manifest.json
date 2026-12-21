@@ -1,0 +1,10 @@
+{
+  "id": "morgenzeitung",
+  "name": "Morgenzeitung",
+  "version": "1.0.0",
+  "author": "Nido",
+  "description": "Das Dashboard als Tageszeitung: Papier statt Glas, Navigation als Spalte links, Geräte als Liste, Wetter in der Randspalte. Zeigt, dass Themes auch die Anordnung neu denken dürfen.",
+  "appearance": "light",
+  "colors": { "bg": "#f2ece0", "text": "#1b1714", "accent": "#b3261e", "card": "#e8e0d0" },
+  "css": "theme.css"
+}
