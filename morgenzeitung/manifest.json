@@ -5,6 +5,17 @@
   "author": "Nido",
   "description": "Das Dashboard als Tageszeitung: Papier statt Glas, Navigation als Spalte links, Geräte als Liste, Wetter in der Randspalte. Zeigt, dass Themes auch die Anordnung neu denken dürfen.",
   "appearance": "light",
-  "colors": { "bg": "#f2ece0", "text": "#1b1714", "accent": "#b3261e", "card": "#e8e0d0" },
-  "css": "theme.css"
+  "colors": {
+    "bg": "#f2ece0",
+    "text": "#1b1714",
+    "accent": "#b3261e",
+    "card": "#e8e0d0"
+  },
+  "css": "theme.css",
+  "i18n": {
+    "en": {
+      "name": "Morning Paper",
+      "description": "The dashboard as a daily newspaper: paper instead of glass, navigation as a column on the left, devices as a list, weather in the margin. Shows that themes may also rethink the layout."
+    }
+  }
 }

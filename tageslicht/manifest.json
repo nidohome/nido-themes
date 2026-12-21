@@ -5,6 +5,17 @@
   "author": "Nido",
   "description": "Hell und ruhig, warmes Papier statt Nacht. Gut für Wandtablets im Flur.",
   "appearance": "light",
-  "colors": { "bg": "#f4efe6", "text": "#1f1a15", "accent": "#d9782d", "card": "#ffffff" },
-  "css": "theme.css"
+  "colors": {
+    "bg": "#f4efe6",
+    "text": "#1f1a15",
+    "accent": "#d9782d",
+    "card": "#ffffff"
+  },
+  "css": "theme.css",
+  "i18n": {
+    "en": {
+      "name": "Daylight",
+      "description": "Bright and calm, warm paper instead of night. Good for wall tablets in the hallway."
+    }
+  }
 }

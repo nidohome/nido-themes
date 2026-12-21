@@ -33,7 +33,8 @@ mein-theme/
   "appearance": "dark",
   "colors": { "bg": "#0b0a0d", "text": "#f6f3ee", "accent": "#ffb367", "card": "#1f1b24" },
   "css": "theme.css",
-  "preview": "vorschau.jpg"
+  "preview": "vorschau.jpg",
+  "i18n": { "en": { "name": "My Theme", "description": "Briefly, what makes it special." } }
 }
 ```
 
@@ -41,6 +42,7 @@ mein-theme/
 - `appearance`: `dark` oder `light`. Danach richten sich Bedienelemente des Browsers wie Scrollbalken.
 - `colors`: für die Vorschau in der Verwaltung und für Apps, die kein CSS nutzen.
 - `preview`: optional, ein Bild aus dem Theme. Ohne Bild zeigt Nido die Hauptfarben.
+- `i18n`: optional, Name und Beschreibung in anderen Sprachen. Nido zeigt sie, wenn das Gerät auf diese Sprache gestellt ist.
 - Bei jeder Änderung die `version` erhöhen, sonst behalten Browser die alte Fassung.
 
 ## Was erlaubt ist

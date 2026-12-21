@@ -5,6 +5,17 @@
   "author": "Nido",
   "description": "Tiefes Blau mit türkisem Akzent. Ändert nur Farben, der Rest bleibt Nido.",
   "appearance": "dark",
-  "colors": { "bg": "#06121c", "text": "#e9f4f7", "accent": "#43d1c6", "card": "#123044" },
-  "css": "theme.css"
+  "colors": {
+    "bg": "#06121c",
+    "text": "#e9f4f7",
+    "accent": "#43d1c6",
+    "card": "#123044"
+  },
+  "css": "theme.css",
+  "i18n": {
+    "en": {
+      "name": "Ocean",
+      "description": "Deep blue with a turquoise accent. Only changes colors, the rest stays Nido."
+    }
+  }
 }
