@@ -125,3 +125,7 @@ macht daraus `mein-theme.nido-theme`. Diese Datei spielt man in Nido unter Ausse
 ## Mitliefern
 
 Ein neuer Ordner hier wird beim nächsten Start des Servers zum mitgelieferten Theme. Zum Entwickeln muss dieses Repo neben `nido-server` liegen.
+
+## Lizenz
+
+[MIT](LICENSE). Kopieren, ändern und weitergeben ist erlaubt, auch als Grundlage für eigene Themes.
