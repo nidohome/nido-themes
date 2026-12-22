@@ -104,3 +104,8 @@ html[data-app="dashboard"] .nido-energy-core > div:not(:nth-child(2)) :is(.lg, b
 html[data-app="dashboard"] :is(.nido-rooms-page, .nido-devices-page, .nido-energy-page, .nido-security-page, .nido-settings-page) h1 { font-size: 64px !important; border-bottom: 3px double var(--text); padding-bottom: 8px; }
 html[data-app="dashboard"] .nido-control-center { background: #f7f2e8 !important; }
 ::selection { background: rgba(179, 38, 30, 0.25); }
+
+/* Englische Oberfläche */
+html[lang="en"][data-app="dashboard"] .nido-bottom-dock::after { content: 'Printed for this home'; }
+html[lang="en"][data-app="dashboard"] .nido-top-bar > div:first-child > span:first-child::after { content: none; }
+html[lang="en"][data-app="dashboard"] .nido-block-hero h1::before { content: 'At home today'; }
