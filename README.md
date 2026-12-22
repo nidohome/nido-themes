@@ -118,6 +118,10 @@ node pack.mjs mein-theme
 
 macht daraus `mein-theme.nido-theme`. Diese Datei spielt man in Nido unter Aussehen mit **Datei installieren** ein. Themes, die du in Nido baust, speichert der Knopf mit dem Pfeil genauso als Datei.
 
+## Mit einer KI bauen
+
+[`AGENTS.md`](AGENTS.md) beschreibt auf Englisch alles, was eine KI für ein Theme wissen muss. Den fertigen Prompt zum Kopieren gibt es auf der Website unter „Selbst bauen“, er entsteht aus dieser Datei.
+
 ## Mitliefern
 
 Ein neuer Ordner hier wird beim nächsten Start des Servers zum mitgelieferten Theme. Zum Entwickeln muss dieses Repo neben `nido-server` liegen.
