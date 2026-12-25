@@ -126,6 +126,10 @@ turns it into `my-theme.nido-theme`. Install that file in Nido under Appearance 
 
 A new folder in this repo becomes a bundled theme the next time the server starts. For development, keep this repo next to `nido-server`.
 
+## Contributing
+
+Bug reports, plugins, themes, code and test reports are welcome. The [contributing guide](https://github.com/nidohome/.github/blob/main/CONTRIBUTING.md) shows how to start, and you can reach us on [Discord](https://discord.gg/mFAbaxENmp).
+
 ## License
 
 [MIT](LICENSE). You may copy, change and share this, also as a base for your own themes.
