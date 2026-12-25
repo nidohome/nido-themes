@@ -1,31 +1,31 @@
 # Nido Themes
 
-Themes ändern das Aussehen aller Nido-Oberflächen im Browser und in der Desktop-App: Verwaltung, Dashboard und Wand-Modus, Photos, Files, Media und die Seiten für Gäste. Jeder Ordner hier ist ein Theme, das der [Nido Server](https://github.com/nidohome/nido-server) mitbringt.
+Themes change the look of every Nido interface in the browser and in the desktop app: admin area, dashboard and wall mode, Photos, Files, Media and the guest pages. Each folder here is a theme that ships with the [Nido Server](https://github.com/nidohome/nido-server).
 
-| Theme | Wie es aussieht |
+| Theme | What it looks like |
 | --- | --- |
-| [`tageslicht`](tageslicht/) Tageslicht | Hell, warmes Papier. Dreht das dunkle Grundaussehen ganz um. |
-| [`ozean`](ozean/) Ozean | Tiefes Blau mit Türkis. Ändert nur Farben. |
-| [`morgenzeitung`](morgenzeitung/) Morgenzeitung | Das Dashboard als Tageszeitung: Navigation als Spalte links, Geräte als Liste, Wetter in der Randspalte. Ordnet alles neu an. |
-| [`terminal`](terminal/) Terminal | Grüne Schrift auf Schwarz, eckig, flimmernde Zeilen. Zeigt, wie weit ein Theme gehen darf. |
+| [`tageslicht`](tageslicht/) Daylight | Bright, warm paper. Turns the dark default look around completely. |
+| [`ozean`](ozean/) Ocean | Deep blue with turquoise. Only changes colors. |
+| [`morgenzeitung`](morgenzeitung/) Morning Paper | The dashboard as a daily newspaper: navigation as a column on the left, devices as a list, weather in the margin. Rearranges everything. |
+| [`terminal`](terminal/) Terminal | Green text on black, angular, with flickering lines. Shows how far a theme may go. |
 
-In Nido stehen die Themes in der Verwaltung unter **Aussehen**. Dort legst du fest, was für alle gilt. Jedes Gerät darf zusätzlich ein eigenes wählen. Ein Theme lässt sich dort auch direkt bauen: mit Farbwählern, freiem CSS, eigenen Bildern und Schriften und einer Vorschau auf der Seite.
+In Nido you find the themes in the admin area under **Appearance**. There you choose what applies to everyone, and each device may pick its own. You can also build a theme right there, with color pickers, free CSS, your own images and fonts, and a preview next to it.
 
-## Aufbau
+## Structure
 
 ```
-mein-theme/
-  manifest.json     Name, Kennung, hell oder dunkel, Hauptfarben
-  theme.css         das eigentliche Theme
-  hintergrund.jpg   beliebig viele Bilder und Schriften
-  meine-schrift.woff2
+my-theme/
+  manifest.json     name, id, light or dark, main colors
+  theme.css         the theme itself
+  background.jpg    any number of images and fonts
+  my-font.woff2
 ```
 
 `manifest.json`:
 
 ```json
 {
-  "id": "mein-theme",
+  "id": "my-theme",
   "name": "Mein Theme",
   "version": "1.0.0",
   "author": "Mio",
@@ -33,69 +33,69 @@ mein-theme/
   "appearance": "dark",
   "colors": { "bg": "#0b0a0d", "text": "#f6f3ee", "accent": "#ffb367", "card": "#1f1b24" },
   "css": "theme.css",
-  "preview": "vorschau.jpg",
+  "preview": "preview.jpg",
   "i18n": { "en": { "name": "My Theme", "description": "Briefly, what makes it special." } }
 }
 ```
 
-- `id`: Kleinbuchstaben, Ziffern, Bindestriche. Der Ordner heißt genauso.
-- `appearance`: `dark` oder `light`. Danach richten sich Bedienelemente des Browsers wie Scrollbalken.
-- `colors`: für die Vorschau in der Verwaltung und für Apps, die kein CSS nutzen.
-- `preview`: optional, ein Bild aus dem Theme. Ohne Bild zeigt Nido die Hauptfarben.
-- `i18n`: optional, Name und Beschreibung in anderen Sprachen. Nido zeigt sie, wenn das Gerät auf diese Sprache gestellt ist.
-- Bei jeder Änderung die `version` erhöhen, sonst behalten Browser die alte Fassung.
+- `id`: lowercase letters, digits, hyphens. The folder has the same name.
+- `appearance`: `dark` or `light`. Browser controls such as scroll bars follow it.
+- `colors`: for the preview in the admin area and for apps that do not use CSS.
+- `preview`: optional, an image from the theme. Without one, Nido shows the main colors.
+- `i18n`: optional, name and description in other languages. Nido shows them when the device is set to that language.
+- Raise the `version` with every change, otherwise browsers keep the old one.
 
-## Was erlaubt ist
+## What is allowed
 
-Alles, was CSS kann: Farben, Verläufe, Schriften, Abstände, Formen, Schatten, Animationen, eigene Hintergrundbilder, ganze Bereiche ausblenden oder umbauen. Das Theme wird als letzte CSS-Datei geladen und darf deshalb alles überschreiben.
+Everything CSS can do: colors, gradients, fonts, spacing, shapes, shadows, animations, your own backgrounds, hiding or rebuilding whole areas. The theme is loaded as the last CSS file, so it may override anything.
 
-Nicht erlaubt, damit ein fremdes Theme nichts mitlesen oder nach draußen schicken kann:
+Not allowed, so that someone else's theme cannot read along or send anything out:
 
-- JavaScript, auch versteckt (`expression()`, `javascript:`, Code in SVG-Dateien)
-- Dateien aus dem Internet: kein `@import`, keine Adressen mit `http://` oder `https://`. Bilder und Schriften gehören ins Theme oder als `data:` direkt ins CSS.
-- Andere Dateiarten als CSS, PNG, JPG, WebP, AVIF, GIF, SVG, WOFF2, WOFF, TTF, OTF
-- Mehr als 8 MB je Datei oder 25 MB insgesamt
+- JavaScript, including hidden JavaScript (`expression()`, `javascript:`, code in SVG files)
+- Files from the internet: no `@import`, no addresses with `http://` or `https://`. Images and fonts belong in the theme, or directly in the CSS as `data:`.
+- File types other than CSS, PNG, JPG, WebP, AVIF, GIF, SVG, WOFF2, WOFF, TTF, OTF
+- More than 8 MB per file or 25 MB in total
 
-Nido prüft das beim Installieren und sagt, was nicht passt.
+Nido checks this during installation and tells you what does not fit.
 
-## Woran sich ein Theme festhalten kann
+## What a theme can hook into
 
-**Variablen**, am einfachsten:
+**Variables**, the easiest way:
 
-| Variable | Wofür |
+| Variable | What for |
 | --- | --- |
-| `--bg` | Hintergrund der Seite |
-| `--text`, `--dim`, `--faint` | Schrift, gedämpfte und ganz leise Schrift |
-| `--line` | Trennlinien und Rahmen |
-| `--card`, `--card-2` | Flächen von Karten und Knöpfen |
-| `--accent` | Akzent: Schalter, Hauptknöpfe, Links |
-| `--ember`, `--mint`, `--water`, `--violet`, `--danger` | Weitere Farben, zum Beispiel für Zustände |
-| `--r`, `--r-s` | Ecken von Karten und Eingabefeldern |
-| `--sky-a`, `--sky-b`, `--sky-c` | Farbschein im Hintergrund. Nido stellt ihn nach Tageszeit ein, ein Theme überschreibt ihn mit `!important`. |
+| `--bg` | Page background |
+| `--text`, `--dim`, `--faint` | Text, muted text and very quiet text |
+| `--line` | Dividers and borders |
+| `--card`, `--card-2` | Surfaces of cards and buttons |
+| `--accent` | Accent: switches, primary buttons, links |
+| `--ember`, `--mint`, `--water`, `--violet`, `--danger` | More colors, for example for states |
+| `--r`, `--r-s` | Corners of cards and input fields |
+| `--sky-a`, `--sky-b`, `--sky-c` | Color glow in the background. Nido sets it by time of day, a theme overrides it with `!important`. |
 
-**Kennzeichen am `<html>`-Element:**
+**Markers on the `<html>` element:**
 
-- `data-app`: welche Oberfläche gerade läuft: `admin`, `dashboard`, `photos`, `files`, `media`, `control`, `tv`, `guest`. Damit gestaltest du jede App einzeln, zum Beispiel `html[data-app="photos"] .card { … }`.
-- `data-theme`: Kennung des Themes. `data-appearance`: `dark` oder `light`.
+- `data-app`: the interface that is running: `admin`, `dashboard`, `photos`, `files`, `media`, `control`, `tv`, `guest`. Use it to style each app on its own, for example `html[data-app="photos"] .card { … }`.
+- `data-theme`: id of the theme. `data-appearance`: `dark` or `light`.
 
-**Bausteine**, die überall vorkommen: `.card`, `.glass`, `.btn` (dazu `.primary`, `.danger`, `.small`), `.icon-btn`, `.input`, `.toggle`, `.chip`, `.badge`, `.sheet`, `.bar`, `.slider`, `.list`, `.row`. Überschriften sind `h1` bis `h3`, die Zierschrift hat die Klasse `.serif`. Der Farbschein im Hintergrund ist `body::before`.
+**Building blocks** that appear everywhere: `.card`, `.glass`, `.btn` (plus `.primary`, `.danger`, `.small`), `.icon-btn`, `.input`, `.toggle`, `.chip`, `.badge`, `.sheet`, `.bar`, `.slider`, `.list`, `.row`. Headings are `h1` to `h3`, the display typeface has the class `.serif`. The color glow in the background is `body::before`.
 
 ### Dashboard
 
-Das Dashboard (auch auf Wandtablets) ist eine eigene App mit Tailwind. Es folgt denselben Variablen, dazu kommen:
+The dashboard (also on wall tablets) is its own app built with Tailwind. It follows the same variables and adds these:
 
-- `html[data-page]`: die offene Seite, zum Beispiel `home`, `rooms`, `devices`, `energy`, `doors`, `settings`.
-- Farbstufen: Zu `--accent`, `--ember`, `--mint`, `--water`, `--violet` und den Zuständen `--ok`, `--warn`, `--danger` rechnet Nido die Stufen 50 bis 950 selbst aus. Helle Stufen gehen Richtung Schrift, dunkle Richtung Hintergrund. Einzelne Stufen lassen sich setzen, etwa `--accent-200` oder `--ok-500`.
-- `--surface`: Grundton der Glasflächen. `--ink`: was im Dashboard „weiß“ ist, normalerweise `--text`.
-- `.nido-sky`: der Himmel im Hintergrund (bewegt, mit Sonne, Mond und Wetter). Für helle Themes dämpfen oder ausblenden.
-- Glasflächen: `.lg`, `.liquid-glass`, `.liquid-glass-strong`, `.liquid-glass-pill`. Kleine Überschriften: `.label-caps`.
-- Feste Namen für alle Hauptteile: `.nido-add-device-modal`, `.nido-always-on-display`, `.nido-ble-picker-overlay`, `.nido-bottom-dock`, `.nido-connect-screen`, `.nido-connectivity-page`, `.nido-control-center`, `.nido-device-tile`, `.nido-devices-page`, `.nido-dock-area`, `.nido-doors-page`, `.nido-energy-core`, `.nido-energy-page`, `.nido-home-page`, `.nido-internet-card`, `.nido-left-brightness-rail`, `.nido-light-color-control`, `.nido-main`, `.nido-moods-modal`, `.nido-moon-phase-disc`, `.nido-night-overlay`, `.nido-overview-page`, `.nido-pin-modal`, `.nido-ring-dial`, `.nido-ring-panel`, `.nido-room-editor`, `.nido-room-switcher`, `.nido-rooms-page`, `.nido-scanner-modal`, `.nido-security-page`, `.nido-server-add-modal`, `.nido-server-layer`, `.nido-server-panel`, `.nido-settings-page`, `.nido-shell`, `.nido-simple-home`, `.nido-sky`, `.nido-smooth-energy-chart`, `.nido-sun-arc-card`, `.nido-top`, `.nido-top-bar`, `.nido-view-mode-toggle`, `.nido-weather-layer`, `.nido-weather-widget`.
+- `html[data-page]`: the open page, for example `home`, `rooms`, `devices`, `energy`, `doors`, `settings`.
+- Color steps: Nido calculates the steps 50 to 950 for `--accent`, `--ember`, `--mint`, `--water`, `--violet` and the states `--ok`, `--warn`, `--danger`. Light steps move toward the text color, dark ones toward the background. You can set single steps, such as `--accent-200` or `--ok-500`.
+- `--surface`: base tone of the glass surfaces. `--ink`: what counts as "white" in the dashboard, normally `--text`.
+- `.nido-sky`: the sky in the background (animated, with sun, moon and weather). Tone it down or hide it for light themes.
+- Glass surfaces: `.lg`, `.liquid-glass`, `.liquid-glass-strong`, `.liquid-glass-pill`. Small headings: `.label-caps`.
+- Fixed names for all main parts: `.nido-add-device-modal`, `.nido-always-on-display`, `.nido-ble-picker-overlay`, `.nido-bottom-dock`, `.nido-connect-screen`, `.nido-connectivity-page`, `.nido-control-center`, `.nido-device-tile`, `.nido-devices-page`, `.nido-dock-area`, `.nido-doors-page`, `.nido-energy-core`, `.nido-energy-page`, `.nido-home-page`, `.nido-internet-card`, `.nido-left-brightness-rail`, `.nido-light-color-control`, `.nido-main`, `.nido-moods-modal`, `.nido-moon-phase-disc`, `.nido-night-overlay`, `.nido-overview-page`, `.nido-pin-modal`, `.nido-ring-dial`, `.nido-ring-panel`, `.nido-room-editor`, `.nido-room-switcher`, `.nido-rooms-page`, `.nido-scanner-modal`, `.nido-security-page`, `.nido-server-add-modal`, `.nido-server-layer`, `.nido-server-panel`, `.nido-settings-page`, `.nido-shell`, `.nido-simple-home`, `.nido-sky`, `.nido-smooth-energy-chart`, `.nido-sun-arc-card`, `.nido-top`, `.nido-top-bar`, `.nido-view-mode-toggle`, `.nido-weather-layer`, `.nido-weather-widget`.
 
-`tageslicht` zeigt, wie ein helles Theme das Dashboard umbaut, `terminal`, wie Schrift und Formen überall mitgehen.
+`tageslicht` shows how a light theme rebuilds the dashboard, `terminal` how type and shapes carry through everywhere.
 
-### Anordnung ändern
+### Changing the layout
 
-Ein Theme darf nicht nur Farben ändern, sondern auch, wo etwas steht. Der Trick: Zwischen-Container mit `display: contents` auflösen. Danach sind die Blöcke direkte Kinder eines Grids und lassen sich mit `grid-template-areas` frei anordnen, wie in `morgenzeitung`:
+A theme may change not only colors but also where things are. The trick is to dissolve the containers in between with `display: contents`. The blocks then become direct children of a grid and can be placed freely with `grid-template-areas`, as in `morgenzeitung`:
 
 ```css
 html[data-app="dashboard"] .nido-overview-page {
@@ -106,26 +106,26 @@ html[data-app="dashboard"] :is(.nido-row, .nido-side) { display: contents; }
 html[data-app="dashboard"] .nido-block-rooms { grid-area: rooms; }
 ```
 
-Blöcke der Übersicht: `.nido-block-hero` (Begrüßung), `.nido-block-weather`, `.nido-block-energy`, `.nido-block-rooms` (Räume und Geräte), `.nido-block-costs`, `.nido-block-shortcuts` (Türen, Kameras), dazu `.nido-moods` (Szenen) und `.nido-tiles` (die Gerätekacheln). Die Zeilen heißen `.nido-row-top` und `.nido-row-bottom`, die rechte Spalte `.nido-side`.
+Blocks on the overview: `.nido-block-hero` (greeting), `.nido-block-weather`, `.nido-block-energy`, `.nido-block-rooms` (rooms and devices), `.nido-block-costs`, `.nido-block-shortcuts` (doors, cameras), plus `.nido-moods` (scenes) and `.nido-tiles` (the device tiles). The rows are `.nido-row-top` and `.nido-row-bottom`, the right column is `.nido-side`.
 
-Das Gerüst des Dashboards: `.nido-shell` > `.nido-top` (Kopfzeile), `.nido-main` (Inhalt), `.nido-dock-area` (Navigation). Wer daraus ein Grid macht, kann zum Beispiel das Dock als Spalte an den linken Rand stellen.
+The frame of the dashboard: `.nido-shell` > `.nido-top` (header), `.nido-main` (content), `.nido-dock-area` (navigation). Turn it into a grid and you can, for example, put the dock on the left edge as a column.
 
-## Theme weitergeben
+## Sharing a theme
 
 ```
-node pack.mjs mein-theme
+node pack.mjs my-theme
 ```
 
-macht daraus `mein-theme.nido-theme`. Diese Datei spielt man in Nido unter Aussehen mit **Datei installieren** ein. Themes, die du in Nido baust, speichert der Knopf mit dem Pfeil genauso als Datei.
+turns it into `my-theme.nido-theme`. Install that file in Nido under Appearance with **Install file**. The arrow button saves themes you built in Nido in the same format.
 
-## Mit einer KI bauen
+## Building with an AI
 
-[`AGENTS.md`](AGENTS.md) beschreibt auf Englisch alles, was eine KI für ein Theme wissen muss. Den fertigen Prompt zum Kopieren gibt es auf der Website unter „Selbst bauen“, er entsteht aus dieser Datei.
+[`AGENTS.md`](AGENTS.md) describes everything an AI needs to know to build a theme. The website has a ready-made prompt to copy under "Build your own", generated from this file.
 
-## Mitliefern
+## Bundling
 
-Ein neuer Ordner hier wird beim nächsten Start des Servers zum mitgelieferten Theme. Zum Entwickeln muss dieses Repo neben `nido-server` liegen.
+A new folder in this repo becomes a bundled theme the next time the server starts. For development, keep this repo next to `nido-server`.
 
-## Lizenz
+## License
 
-[MIT](LICENSE). Kopieren, ändern und weitergeben ist erlaubt, auch als Grundlage für eigene Themes.
+[MIT](LICENSE). You may copy, change and share this, also as a base for your own themes.
